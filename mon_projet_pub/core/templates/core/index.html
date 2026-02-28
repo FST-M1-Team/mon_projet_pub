@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIMZO - Dashboard Premium 2026</title>
+    
+    <!-- Intégration correcte de Bootstrap et FontAwesome -->
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    
+    <style>
+        /* Palette de couleurs Premium 2026 */
+        :root {
+            --simzo-dark: #0f172a;       /* Bleu nuit profond */
+            --simzo-gold: #fbbf24;       /* Or vif */
+            --simzo-accent: #6366f1;     /* Violet indigo */
+            --simzo-success: #22c55e;    /* Vert moderne */
+            --bg-body: #f8fafc;
+        }
+
+        body { background-color: var(--bg-body); font-family: 'Segoe UI', sans-serif; margin: 0; }
+
+        /* 1. Onglets style Chrome - Liens Django */
+        .chrome-tabs {
+            background-color: var(--simzo-dark);
+            padding-top: 12px;
+            display: flex;
+            padding-left: 15px;
+            box-shadow: inset 0 -10px 10px rgba(0,0,0,0.1);
+        }
+        .chrome-tab {
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 10px 25px;
+            border-radius: 12px 12px 0 0;
+            font-size: 14px;
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-right: 5px;
+            transition: 0.3s;
+            min-width: 160px;
+            text-align: center;
+        }
+        /* Classe active dynamique */
+        .chrome-tab.active {
+            background-color: white;
+            color: var(--simzo-dark);
+            font-weight: 700;
+        }
+        .chrome-tab:hover:not(.active) { background-color: rgba(255, 255, 255, 0.2); color: white; }
+
+        /* 2. Barre d'outils / Adresse */
+        .chrome-toolbar {
+            background-color: white;
+            padding: 12px 20px;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .chrome-address-bar {
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            padding: 8px 25px;
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            color: var(--simzo-accent);
+            font-weight: 500;
+            font-size: 14px;
+        }
+        .chrome-address-bar input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            margin-left: 10px;
+            outline: none;
+            color: #475569;
+        }
+
+        /* 3. Contenu du Dashboard */
+        .dashboard-content { padding: 40px; }
+        
+        .stat-box { 
+            border: none;
+            border-radius: 20px; 
+            padding: 25px; 
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            border-bottom: 5px solid transparent;
+        }
+        .stat-box:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1); }
+        
+        .border-gold { border-color: var(--simzo-gold); }
+        .border-indigo { border-color: var(--simzo-accent); }
+        .border-green { border-color: var(--simzo-success); }
+
+        /* 4. Bouton Libérer Premium */
+        .btn-liberer {
+            background: linear-gradient(135deg, var(--simzo-accent), #4f46e5);
+            color: white !important;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-liberer:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .avatar-circle {
+            width: 50px;
+            height: 50px;
+            background: var(--simzo-gold);
+            color: var(--simzo-dark);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ONGLETS CHROME RENDUS FONCTIONNELS -->
+<div class="chrome-tabs">
+    <a href="{% url 'dashboard' %}" class="chrome-tab active"><i class="fas fa-th-large me-2"></i>Dashboard</a>
+    <a href="{% url 'entreprises' %}" class="chrome-tab"><i class="fas fa-building me-2"></i>Entreprises</a>
+    <a href="{% url 'influenceurs' %}" class="chrome-tab"><i class="fas fa-users me-2"></i>Influenceurs</a>
+    <a href="{% url 'campagnes' %}" class="chrome-tab"><i class="fas fa-bullhorn me-2"></i>Campagnes</a>
+</div>
+
+<!-- BARRE D'OUTILS -->
+<div class="chrome-toolbar">
+    <div class="d-flex gap-3 text-secondary">
+        <i class="fas fa-arrow-left"></i>
+        <i class="fas fa-arrow-right"></i>
+        <i class="fas fa-sync-alt"></i>
+    </div>
+    <div class="chrome-address-bar">
+        <i class="fas fa-shield-alt fa-xs"></i>
+        <input type="text" value="https://simzo.mali" readonly>
+    </div>
+    <div class="text-secondary d-flex gap-3 align-items-center">
+        <i class="fas fa-bell"></i>
+        <div class="avatar-circle" style="width: 35px; height: 35px; font-size: 12px;">AD</div>
+    </div>
+</div>
+
+<div class="container-fluid dashboard-content">
+    
+    <!-- MESSAGES DE SUCCÈS DJANGO -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- STATISTIQUES DYNAMIQUES -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4">
+            <div class="stat-box border-indigo">
+                <small class="text-uppercase text-muted fw-bold">Campagnes Actives</small>
+                <h2 class="fw-bold mt-2" style="color: var(--simzo-accent);">24</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-box border-gold">
+                <small class="text-uppercase text-muted fw-bold">Fonds Bloqués</small>
+                <h2 class="fw-bold mt-2" style="color: #b45309;">4.500.000 FCFA</h2>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-box border-green">
+                <small class="text-uppercase text-muted fw-bold">Fonds Libérés</small>
+                <h2 class="fw-bold mt-2 text-success">12.800.000 FCFA</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- LISTE DES COLLABORATIONS À VALIDER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold text-dark">Validation des paiements</h4>
+        <span class="badge bg-white text-dark border px-3 py-2 shadow-sm">Mars 2026</span>
+    </div>
+
+    {% for collab in collaborations %}
+    <div class="card shadow-sm border-0 p-2 mb-3" style="border-radius: 20px;">
+        <div class="card-body">
+            <div class="d-flex align-items-center justify-content-between p-3">
+                <div class="d-flex align-items-center" style="gap: 25px;">
+                    <div class="avatar-circle">{{ collab.influenceur.nom|slice:":1" }}</div>
+                    <div>
+                        <h5 class="mb-0 fw-bold">{{ collab.influenceur.nom }}</h5>
+                        <small class="text-muted"><i class="fab fa-tiktok me-1"></i>3.9M abonnés</small>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <span class="badge bg-light text-primary border px-3 py-2">Mission en cours</span>
+                </div>
+
+                <div class="d-flex align-items-center gap-5">
+                    <div class="text-end">
+                        <small class="text-muted d-block">Montant brut</small>
+                        <span class="h5 fw-bold text-dark">{{ collab.montant_tokens }} FCFA</span>
+                    </div>
+                    <!-- LIEN DE VALIDATION DYNAMIQUE -->
+                    <a href="{% url 'valider_prestation' collab.id %}" class="btn-liberer">
+                        <i class="fas fa-check-circle me-2"></i>Libérer
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-center text-muted">Aucun paiement en attente.</p>
+    {% endfor %}
+</div>
+
+<script src="https://cdn.jsdelivr.net"></script>
+</body>
+</html>

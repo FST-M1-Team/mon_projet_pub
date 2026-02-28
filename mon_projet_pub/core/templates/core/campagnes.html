@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>SIMZO - Gestion des Campagnes</title>
+    <link href="https://cdn.jsdelivr.net" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com">
+    
+    <style>
+        :root { --simzo-dark: #0f172a; --simzo-gold: #fbbf24; --simzo-success: #22c55e; --bg-body: #f8fafc; }
+        body { background-color: var(--bg-body); font-family: 'Segoe UI', sans-serif; }
+        .chrome-tabs { background-color: var(--simzo-dark); padding-top: 12px; display: flex; padding-left: 15px; }
+        .chrome-tab { 
+            background-color: rgba(255, 255, 255, 0.1); padding: 10px 25px; 
+            border-radius: 12px 12px 0 0; color: #cbd5e1; text-decoration: none; margin-right: 5px; 
+        }
+        .chrome-tab.active { background-color: white; color: var(--simzo-dark); font-weight: 700; }
+        .campagne-card {
+            border: none; border-radius: 20px; transition: 0.3s;
+            background: white; box-shadow: 0 10px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--simzo-gold);
+        }
+        .status-badge { font-size: 11px; padding: 5px 15px; border-radius: 30px; font-weight: 700; }
+    </style>
+</head>
+<body>
+
+<div class="chrome-tabs">
+    <a href="{% url 'dashboard' %}" class="chrome-tab"><i class="fas fa-th-large me-2"></i>Dashboard</a>
+    <a href="{% url 'entreprises' %}" class="chrome-tab"><i class="fas fa-building me-2"></i>Entreprises</a>
+    <a href="{% url 'influenceurs' %}" class="chrome-tab"><i class="fas fa-users me-2"></i>Influenceurs</a>
+    <a href="{% url 'campagnes' %}" class="chrome-tab active"><i class="fas fa-bullhorn me-2"></i>Campagnes</a>
+</div>
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Campagnes Publicitaires</h2>
+        <button class="btn btn-warning rounded-pill px-4 fw-bold shadow-sm">+ Lancer une campagne</button>
+    </div>
+
+    <div class="row g-4">
+        <!-- On ouvre la boucle FOR ici -->
+        {% for campagne in campagnes %}
+        <div class="col-12">
+            <div class="card campagne-card p-4 mb-3">
+                <div class="row align-items-center">
+                    <div class="col-md-4">
+                        <h5 class="fw-bold mb-1">{{ campagne.nom|default:"Campagne en cours" }}</h5>
+                        <small class="text-muted">Annonceur : {{ campagne.entreprise.nom|default:"Partenaire SIMZO" }}</small>
+                    </div>
+                    <div class="col-md-2 text-center">
+                        <span class="status-badge bg-light text-success border border-success">EN COURS</span>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="progress" style="height: 6px;">
+                            <div class="progress-bar bg-warning" style="width: 65%"></div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 text-end">
+                        <button class="btn btn-outline-dark btn-sm rounded-pill px-3">Détails</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %} <!-- C'est bien "empty" et non "vide" -->
+        <div class="col-12 text-center py-5">
+            <i class="fas fa-bullhorn fa-3x text-muted mb-3"></i>
+            <p class="text-muted">Aucune campagne n'a été créée pour le moment.</p>
+        </div>
+        {% endfor %} <!-- On ferme la boucle ici -->
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net"></script>
+</body>
+</html>
